@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASN Server: old phone as a home server</title>
+<meta name="description" content="Turn an old Android phone into a small home server: PSC and result alerts, price drops, morning gold rate and rain, bill reminders, internet-down report, heat guard, movies on the TV, hosting and a small offline AI. Free, no root.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e9ecf7);--mut:light-dark(#4d5466,#a2a9bf);--co:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d9def0,#252c49);--ok:#0b8f5a;--bad:#e2452b;--warn:#e8a317}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-bottom:18px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}a{color:var(--co)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.strip{background:var(--co);color:#fff;padding:12px max(5vw,16px);font:600 15px 'Space Grotesk',sans-serif}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--mut);margin-top:14px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--co);color:var(--co)}
+.jump a:first-child{background:var(--co);color:#fff}
+svg{width:100%;height:auto;display:block}
+.pale{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cell b.k{display:block;font:700 13px 'Space Grotesk';color:var(--co);margin-bottom:6px}
+.catch{font-size:14px;color:var(--mut);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:700 18px 'Space Grotesk'}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--pale);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.box{position:relative;background:#0b0d14;color:#e9ecf7;border-radius:12px;padding:58px 16px 16px;margin:10px 0}
+.box pre{margin:0;white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.box button{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--co);color:#fff;font:600 15px Inter;cursor:pointer}
+button:focus-visible,.jump a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.note{border:2px solid var(--warn);background:light-dark(#fff8e6,#2a2410);border-radius:12px;padding:12px 14px;margin:14px 0;max-width:68ch;font-size:15px}
+.note b{color:light-dark(#8a5a00,#ffc94d)}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:8px;max-width:68ch}
+.tested{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:20px;background:light-dark(#e3f6ec,#12301f);color:var(--ok);margin-left:6px;vertical-align:middle}
+.untested{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:20px;background:light-dark(#fff3d6,#2a2410);color:light-dark(#8a5a00,#ffc94d);margin-left:6px;vertical-align:middle}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.job{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin-bottom:18px;scroll-margin-top:12px}
+.jt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}.jt b.k{font:700 13px 'Space Grotesk';color:var(--co);width:100%}.jt h3{font-size:22px;margin:0}
+.on,.off{font-size:13px;font-weight:600;color:var(--mut)}.on::before{content:"● ";color:var(--ok)}.off::before{content:"○ "}
+.jb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.jb p{margin-bottom:12px}ol.mini{margin:0 0 12px;padding-left:22px}ol.mini li{margin-bottom:6px}
+.msg{background:light-dark(#e7f3ff,#13233d);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:15px;line-height:1.5;margin-bottom:14px;overflow-wrap:anywhere}.msg.tv{background:#10131a;color:#eef;border-radius:12px}
+.msg small,.cfg small{display:block;font:600 12px Inter;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}.msg.tv small{color:#9aa3c0}
+.cfg pre{margin:0;background:#0b0d14;color:#e9ecf7;border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.jb{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+figure.shots{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}figure.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}figure.shots figcaption{grid-column:1/-1;font-size:14px;color:var(--mut)}figure.one{max-width:420px}
+dl.faq{margin:10px 0 0;display:grid;gap:10px}dl.faq dt{font-weight:700}dl.faq dd{margin:2px 0 0;color:var(--mut)}
+</style></head><body>
+
+<div class="strip"><a href="../" style="color:#fff;text-decoration:none">‹ asnzodiac</a> · Free pack: SERVER</div>
+
+<header class="band"><div class="in hero">
+ <div>
+  <h1>Turn your old phone into an asn server.</h1>
+  <p class="lead">That phone lying idle at home can run small jobs day and night: PSC and result alerts, price drops, a morning gold-rate and rain message, bill reminders, an internet-down report, movies on the TV, even your website or a small offline AI. Free. No root. No factory reset.</p>
+  <div class="jump"><a href="#setup">Set it up</a><a href="#jobs">What it can do</a><a href="#dev">For developers</a></div>
+ </div>
+ <svg viewBox="0 0 560 380" role="img" aria-label="An old phone on a charger with small message bubbles coming out: PSC, price, gold, bill, internet">
+  <ellipse cx="280" cy="356" rx="230" ry="12" fill="var(--line)"/>
+  <rect x="205" y="70" width="150" height="270" rx="22" fill="#0b0d14"/>
+  <rect x="215" y="88" width="130" height="226" rx="10" fill="#10183a"/>
+  <circle cx="280" cy="326" r="6" fill="#2b3566"/>
+  <text x="280" y="150" text-anchor="middle" fill="#7fe3a8" font-family="Space Grotesk" font-weight="700" font-size="20">SERVER</text>
+  <text x="280" y="176" text-anchor="middle" fill="#7fe3a8" font-family="Space Grotesk" font-size="16">● ON</text>
+  <rect x="232" y="200" width="96" height="8" rx="4" fill="#2b3566"/><rect x="232" y="200" width="70" height="8" rx="4" fill="#38d6ff"/>
+  <rect x="232" y="218" width="96" height="8" rx="4" fill="#2b3566"/><rect x="232" y="218" width="40" height="8" rx="4" fill="#38d6ff"/>
+  <path d="M280 340 C280 360 330 362 360 352" stroke="var(--mut)" stroke-width="5" fill="none"/>
+  <rect x="352" y="338" width="34" height="22" rx="5" fill="var(--mut)"/>
+  <g font-family="Inter" font-weight="600" font-size="15">
+   <rect x="20" y="60" width="160" height="40" rx="20" fill="var(--co)"/><text x="100" y="86" text-anchor="middle" fill="#fff">🔔 New PSC list</text>
+   <rect x="380" y="90" width="170" height="40" rx="20" fill="var(--ok)"/><text x="465" y="116" text-anchor="middle" fill="#fff">🏷️ Price dropped</text>
+   <rect x="10" y="160" width="180" height="40" rx="20" fill="#e8a317"/><text x="100" y="186" text-anchor="middle" fill="#1a1200">🪙 Gold + 🌦️ rain</text>
+   <rect x="385" y="190" width="160" height="40" rx="20" fill="#7a4bd6"/><text x="465" y="216" text-anchor="middle" fill="#fff">📋 Bill due</text>
+   <rect x="30" y="260" width="160" height="40" rx="20" fill="var(--bad)"/><text x="110" y="286" text-anchor="middle" fill="#fff">📶 Net was down</text>
+  </g>
+ </svg>
+</div></header>
+
+<section class="band pale" id="need"><div class="in">
+ <h2>What you need</h2>
+ <div class="grid">
+  <div class="cell"><b class="k">PHONE</b>Any old Android phone that still turns on and joins Wi-Fi. Android 7 or newer. More RAM = more jobs (6–8 GB is great for AI; 2–3 GB is fine for alerts).</div>
+  <div class="cell"><b class="k">POWER + WI-FI</b>Keep it on the charger, on your home Wi-Fi, somewhere airy (not in the sun).</div>
+  <div class="cell"><b class="k">TELEGRAM</b>The alerts come as Telegram messages from your own free bot (2 minutes to make, below).</div>
+  <div class="cell"><b class="k">OPTIONAL: LAPTOP + CLAUDE</b>If you have Claude Code (paid Claude plan), Claude can do the whole setup over a USB cable. Without it, the phone-only steps work too.</div>
+ </div>
+ <h3 style="margin-top:28px">Quick answers</h3>
+ <dl class="faq">
+  <dt>Can it replace a VPS?</dt><dd>For small things, yes: a bot, n8n, a small website (open it from outside with a free Cloudflare tunnel, see "For developers"). But if the power or home internet goes, it goes offline, and it's slower than a laptop. Fine for learning and personal use; for clients' sites a VPS is still better.</dd>
+  <dt>My phone's display is broken. Will it work?</dt><dd>You need to see the screen during setup, to install the apps and tap Allow. If touch still works, it's fine. After setup the screen isn't needed: the server runs with the screen off. A fully dead screen only works if USB debugging was already on, using a laptop and the free tool scrcpy.</dd>
+  <dt>Is it safe for the battery?</dt><dd>It stays on the charger, so take the case off and keep it airy, out of the sun. The heat guard warns you on Telegram and stops jobs if it gets hot. If the phone has a charge limit option (e.g. 80%), turn it on. A swollen battery = stop using it.</dd>
+  <dt>How much internet does it use?</dt><dd>Very little: each job reads a small web page now and then. Movies on the TV play over your home Wi-Fi, not the internet.</dd>
+  <dt>Does it cost anything? Do you see my data?</dt><dd>Free. No root, no reset. Everything runs on your phone and messages go straight from your phone to your own Telegram bot; nothing comes to us.</dd>
+ </dl>
+</div></section>
+
+<section class="band" id="setup"><div class="in">
+ <h2>Set it up (about 15 minutes)</h2>
+ <ol class="steps">
+  <li><div><h3>Install Termux and Termux:API</h3>
+   <p>Install both from <a href="https://f-droid.org/packages/com.termux/">F-Droid</a> or from Termux's GitHub (<a href="https://github.com/termux/termux-app/releases">Termux</a>, <a href="https://github.com/termux/termux-api/releases">Termux:API</a>). Get both from the <b>same place</b> (they must match). Open Termux:API once after installing.</p></div></li>
+  <li><div><h3>Run one command in Termux</h3>
+   <p>Open Termux, paste this and press Enter. It installs Node.js, downloads the kit (<a href="kit/setup.sh">read it first</a> if you like) and starts the server.</p>
+   <div class="box"><button type="button" data-copy="c1">Copy</button><pre id="c1">curl -fsSL https://asnzodiac.github.io/asnzodiac/server/kit/setup.sh | bash</pre></div></div></li>
+  <li><div><h3>Make your Telegram bot</h3>
+   <p>In Telegram, open <b>@BotFather</b> → send <code>/newbot</code> → give it a name → then a username ending in <code>bot</code>. It gives you a <b>token</b> (the bot's password, keep it secret).</p>
+   <p>Copy the token. Then in Termux run:</p>
+   <div class="box"><button type="button" data-copy="c2">Copy</button><pre id="c2">asn telegram</pre></div>
+   <p>Paste the token and press Enter. It shows your bot's link: open it, tap <b>Start</b> and send <code>hi</code>. The kit finds your chat by itself, saves it and sends you <b>"✅ ASN server is connected!"</b>. Done.</p></div></li>
+  <li><div><h3>Keep it awake</h3>
+   <p>Pull down the notification shade → Termux → <b>Acquire wakelock</b>. Settings → Apps → Termux → Battery → <b>Unrestricted / Don't optimise</b> (on Realme/Oppo/Vivo/Xiaomi also allow <b>Auto launch</b> and <b>background activity</b>). After a restart, just open Termux once: the server starts by itself.</p></div></li>
+ </ol>
+
+ <h3 style="margin-top:30px" id="buttons">Control it from Telegram</h3>
+ <p>After <code>asn telegram</code>, send <code>/menu</code> to your bot. Buttons show status and logs, run a job, switch jobs on or off, manage reminders, watched pages, price alerts and hosted pages, and restart the server. The bot obeys only your saved chat (if that is a group, everyone in it).</p>
+
+ <h3 style="margin-top:30px">Or let Claude do it</h3>
+ <p>Have Claude Code on a laptop (needs a paid Claude plan)? Turn on USB debugging on the old phone (Settings → About phone → tap Build number 7 times → Developer options → USB debugging), plug it in, and give Claude this:</p>
+ <div class="box"><button type="button" data-copy="c3">Copy</button><pre id="c3">My old Android phone is connected over USB (adb). Turn it into a "asn server" using the free kit at https://asnzodiac.github.io/asnzodiac/server/
+1. Check adb sees the phone. Install Termux and Termux:API from the SAME source (F-Droid or the official Termux GitHub releases; verify the sha256 checksums). Ask me before each install and tell me when to tap Install on the phone.
+2. In Termux, run the kit's setup.sh. Don't root, reset or delete anything on the phone.
+3. Help me make a Telegram bot in @BotFather, then have me run "asn telegram" in Termux and paste the token myself. Never ask me to paste the token in chat.
+4. Ask which jobs I want (PSC alert, pages to watch, price drops, morning gold rate + rain for my town, reminders, internet-down report, heat guard, movies page) and set them in config.json.
+5. Test each job with "asn test &lt;job&gt;" and send me a test message.
+6. Show me how to keep it awake (wakelock, battery settings) and what to do after a restart.</pre></div>
+
+ <h3 style="margin-top:30px" id="problems">Something not working?</h3>
+ <ul class="notes">
+  <li><b>The setup command stopped halfway:</b> run the same command again. It's safe: it picks up where it stopped and keeps your settings.</li>
+  <li><b>"Unable to locate package" or download errors:</b> run <code>termux-change-repo</code>, pick another mirror, then run the setup again.</li>
+  <li><b>"Can't read the battery" (heat guard):</b> Termux and Termux:API must come from the <b>same place</b> (both F-Droid, or both GitHub). A Play Store Termux won't work with an F-Droid Termux:API. Open the Termux:API app once after installing.</li>
+  <li><b>No Telegram messages:</b> run <code>asn telegram</code> again (did you tap Start in your bot?), then <code>asn send "hi"</code>. If the token was revoked, get a new one with <code>/token</code> in @BotFather.</li>
+  <li><b>Jobs stop after a while or when the screen is off:</b> redo "Keep it awake" above (wakelock + battery Unrestricted + Auto launch). Check with <code>asn status</code> and <code>asn logs</code>.</li>
+  <li><b>Nothing runs after the phone restarts:</b> open Termux once; the server starts by itself.</li>
+  <li><b>Get the newest kit:</b> run the setup command again. Your settings and bot stay as they are.</li>
+ </ul>
+</div></section>
+
+<section class="band pale" id="jobs"><div class="in">
+ <h2>What your asn server can do</h2>
+ <p>Each job below has: what it does, the message you get, how to switch it on, what you can change, how to test it, and its limits. All settings are in one file. Open it with <code>asn edit</code>, change, save (Ctrl+O, Enter, Ctrl+X), and the server restarts with the new settings. Everything marked <span class="tested">tested</span> ran on our own small old phone before this page went up.</p>
+ <nav class="toc" aria-label="Jobs"><a href="#j-psc">PSC alert</a><a href="#j-watch">Results / any page</a><a href="#j-price">Price drop</a><a href="#j-morning">Gold + rain</a><a href="#j-rem">Bill reminders</a><a href="#j-net">Internet-down report</a><a href="#j-heat">Heat guard</a><a href="#j-movies">Movies on TV</a></nav>
+
+ <article class="job" id="j-psc">
+  <div class="jt"><b class="k">psc</b><h3>Kerala PSC alert <span class="tested">tested</span></h3><span class="on">On by default</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> every 30 minutes it opens the Kerala PSC notifications page and compares it with the list it saw last time. When a new notification appears (gazette, ranked list, exam date, interview), it sends you the title and the link. If more than one is new, you get up to 5 in one message.</p>
+   <p><b>How to switch it on:</b> nothing to do. It's on after setup. The very first check only <i>remembers</i> the current list, so you get no message that day. From then on, only new items.</p>
+   <p><b>What you can change:</b></p>
+   <ul class="notes"><li><code>"every_min": 30</code>: how often it checks (minutes). Don't go below 15. Be gentle with government sites.</li><li><code>"on": false</code>: turn it off.</li><li>Want another PSC page too (e.g. the ranked lists page)? Add it under <b>watch</b> (next job).</li></ul>
+   <p><b>Test it now:</b> <code>asn test psc</code>. It shows how many items it found and the newest one.</p>
+   <div class="catch"><b>Limits:</b> it only knows what's on the page. If PSC redesigns its site, the check may say "nothing found" until the kit is updated. It is not an official PSC service. Always confirm on the PSC site.</div>
+  </div><div>
+   <div class="msg"><small>Message you get</small>🔔 Kerala PSC: 1 new<br><br>• EXTRA ORDINARY GAZETTE DATE 16/12/2026 CAT.NO.221/2026 TO CAT.NO.253/2026<br><u>keralapsc.gov.in/extra-ordinary-gazette…</u></div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"psc": { "on": true, "every_min": 30,
+  "url": "https://www.keralapsc.gov.in/notifications" }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-watch">
+  <div class="jt"><b class="k">watch</b><h3>Results, jobs, admissions: watch any page <span class="tested">tested</span></h3><span class="off">Off until you add a page</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> the same as the PSC alert, for any page you choose: your university's results page, a company's careers page, an admission or allotment list, a school notice board, a KSEB/KWA notice page. When new rows or links show up, you get a message.</p>
+   <p><b>How to switch it on:</b></p>
+   <ol class="mini"><li>Open the page in your browser and copy its address.</li><li><code>asn edit</code> → under <code>"watch"</code>, set <code>"on": true</code>.</li><li>Put a name and the address in <code>"pages"</code>. Add more pages with a comma between them.</li></ol>
+   <p><b>What you can change:</b> <code>"every_min"</code> (default 60). Use 15–30 on result day, 60+ on normal days.</p>
+   <p><b>Test it now:</b> <code>asn test watch</code>. It shows what it finds without marking anything as seen.</p>
+   <div class="catch"><b>Limits:</b> works on normal pages that list items as links or table rows. It can't see pages behind a login, a captcha or a "type your roll number" form, or results that are only inside a PDF. If a page changes its layout, you may get one "new" message with old items.</div>
+  </div><div>
+   <div class="msg"><small>Message you get</small>🔔 University results: 2 new<br><br>• B.Com 5th Sem (CBCS) Nov 2026 results published<br><u>university.ac.in/results/…</u><br><br>• M.Sc Physics revaluation results<br><u>university.ac.in/results/…</u></div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"watch": { "on": true, "every_min": 60, "pages": [
+  { "name": "University results",
+    "url": "https://…/results" },
+  { "name": "Company careers",
+    "url": "https://…/careers" }
+] }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-price">
+  <div class="jt"><b class="k">price</b><h3>Price drop alert <span class="tested">tested</span></h3><span class="off">Off until you add a product</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> checks the product page every hour. When the price comes down to your target (or drops again below the last price it saw), you get a message with the new price and the link.</p>
+   <p><b>How to switch it on:</b></p>
+   <ol class="mini"><li>Copy the product link (on the phone: Share → Copy link).</li><li><code>asn edit</code> → under <code>"price"</code>, set <code>"on": true</code>.</li><li>Fill in a name, the link and <code>"below"</code> = the price you're waiting for (number only, no ₹ or commas).</li></ol>
+   <p><b>What you can change:</b> <code>"every_min"</code> (default 60). <code>"pattern"</code> tells it where the price is. The default (first "₹ number" on the page) works for most shops. If the log shows the wrong number, ask Claude for a pattern for that shop.</p>
+   <p><b>Test it now:</b> <code>asn test price</code>. It prints the price it read for each product. Check it matches the page.</p>
+   <div class="catch"><b>Limits:</b> big shops sometimes block automatic checks. In our test, Amazon worked from the phone and Flipkart showed a robot check. When blocked, the log says so. Try the product on another shop or a price-tracker site. Sale prices that need a coupon or bank card aren't seen.</div>
+  </div><div>
+   <div class="msg"><small>Message you get</small>🏷️ Price drop: Headphones I want<br>Now ₹1,399 (your target ₹1,500)<br><u>amazon.in/dp/…</u></div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"price": { "on": true, "every_min": 60, "items": [
+  { "name": "Headphones I want",
+    "url": "https://www.amazon.in/dp/…",
+    "below": 1500 }
+] }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-morning">
+  <div class="jt"><b class="k">morning</b><h3>Morning gold rate + rain <span class="tested">tested</span></h3><span class="on">On by default (Kochi)</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> one message every morning at 7:00 with today's Kerala 22K gold rate per gram and your town's rain chance and top temperature. Weather comes from the free Open-Meteo service. Gold comes from a public Kerala rate page.</p>
+   <p><b>How to set your town:</b></p>
+   <ol class="mini"><li>Open Google Maps, long-press your town. The numbers at the top (e.g. <code>10.52, 76.21</code>) are latitude, longitude.</li><li><code>asn edit</code> → under <code>"morning"</code>, put your town's name, <code>"lat"</code> and <code>"lon"</code>.</li></ol>
+   <p><b>What you can change:</b> <code>"time": "07:00"</code> (24-hour), <code>"gold": false</code> to skip gold, <code>"on": false</code> to turn it off.</p>
+   <p><b>Test it now:</b> <code>asn test morning</code>. It shows the message right away.</p>
+   <div class="catch"><b>Limits:</b> rain chance is a forecast, not a promise. The gold rate is the published board rate for the day (no making charge or GST). If the rate page changes, the gold line says "not found" and the weather still comes.</div>
+  </div><div>
+   <div class="msg"><small>Message you get</small>☀️ Good morning! Tuesday, 22 Dec<br>🌦️ Kochi: rain chance 0%, max 32°C<br>🪙 Gold 22K: ₹11,540 per gram</div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"morning": { "on": true, "time": "07:00",
+  "place": "Thrissur", "lat": 10.52, "lon": 76.21,
+  "gold": true }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-rem">
+  <div class="jt"><b class="k">reminders</b><h3>Bill and date reminders <span class="tested">tested</span></h3><span class="on">On by default (sample items)</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> at 9:00 every morning it looks at your list. If something is due within 2 days, you get a reminder. On the day itself, you get a "TODAY" message. Good for: electricity and water bills, phone/DTH recharge, EMI dates, insurance and PUC renewal, school fees, birthdays.</p>
+   <p><b>How to add one:</b> <code>asn edit</code> → in <code>"reminders"</code> → <code>"items"</code>:</p>
+   <ul class="notes"><li>Every month: <code>{ "monthly_day": 10, "text": "Electricity bill" }</code></li><li>One date: <code>{ "date": "2027-03-31", "text": "Car insurance" }</code> (year-month-day)</li></ul>
+   <p><b>What you can change:</b> <code>"days_before": 2</code>, <code>"time": "09:00"</code>. <b>Whole family:</b> make a Telegram group, add your bot to it, and use the group's chat id (it starts with a minus sign) so everyone gets the reminders.</p>
+   <p><b>Test it now:</b> <code>asn test reminders</code>. It shows what's due, or "nothing due".</p>
+   <div class="catch"><b>Limits:</b> it reminds on dates you type. It doesn't read your actual bill amount or due date from KSEB or the bank. A monthly day of 29–31 falls on the last day of shorter months.</div>
+  </div><div>
+   <div class="msg"><small>Message you get</small>📋 Reminders<br>⏰ In 2 days: Electricity (KSEB) bill<br>❗ TODAY: Car insurance renewal</div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"reminders": { "on": true, "time": "09:00",
+  "days_before": 2, "items": [
+  { "monthly_day": 10, "text": "Electricity bill" },
+  { "monthly_day": 5,  "text": "Home loan EMI" },
+  { "date": "2027-03-31", "text": "Car insurance" }
+] }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-net">
+  <div class="jt"><b class="k">net</b><h3>Internet-down report <span class="tested">tested</span></h3><span class="on">On by default</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> every minute it checks whether the home internet works (it tries two big internet servers). When the internet goes, it notes the time. When it comes back, you get one message with exactly how long it was down. Over a month this gives you a record you can show your broadband provider.</p>
+   <p><b>How to switch it on:</b> nothing to do. It's on after setup. See every cut in the log with <code>asn logs</code>.</p>
+   <p><b>What you can change:</b> <code>"min_minutes": 2</code> means cuts shorter than this aren't reported (avoids noise). <code>"every_sec": 60</code> is how often it checks.</p>
+   <p><b>Test it now:</b> <code>asn test net</code> shows UP or DOWN. For a real test, switch off the router for 3 minutes and switch it on again.</p>
+   <div class="catch"><b>Limits:</b> it can't message <i>during</i> the cut (no internet), only after. If the power goes too, the phone runs on battery but the router is off, so it still reports the cut afterwards. The phone itself must stay on Wi-Fi.</div>
+  </div><div>
+   <div class="msg"><small>Message you get</small>📶 Home internet was down 14:10 – 14:42 (32 min)</div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"net": { "on": true, "every_sec": 60,
+  "min_minutes": 2 }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-heat">
+  <div class="jt"><b class="k">heat</b><h3>Heat guard <span class="tested">tested</span></h3><span class="on">On by default</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> every 5 minutes it reads the battery temperature and health through the Termux:API app. It works in three steps:</p>
+   <ul class="notes"><li><b>40 °C</b>: a warning to move the phone somewhere airy.</li><li><b>43 °C</b>: it stops heavy jobs (like the offline AI) so the phone can cool.</li><li><b>45 °C, or Android reports "overheat"</b>: it pauses every job and tells you to unplug and check the phone.</li></ul>
+   <p>When the phone cools down, the jobs start again by themselves and you get a "cooled down" message.</p>
+   <p><b>How to switch it on:</b> on after setup. It needs the <b>Termux:API</b> app (step 1 of setup).</p>
+   <p><b>What you can change:</b> <code>"warn"</code>, <code>"pause"</code>, <code>"stop"</code> temperatures, and <code>"heavy"</code> = the programs to stop first. We don't suggest raising them.</p>
+   <p><b>Test it now:</b> <code>asn test heat</code> shows the temperature, health and charge (ours: 34 °C, GOOD, 93%).</p>
+   <div class="catch"><b>Limits:</b> it reads the battery sensor, not the whole phone, and it can't see swelling. Check the phone by eye once in a while. If the back or screen is lifting, unplug it and stop using it.</div>
+  </div><div>
+   <div class="msg"><small>Messages you may get</small>🌡️ Phone is getting warm: 41°C. Keep it somewhere airy, out of the sun, case off.<br><br>🔥 Phone is hot: 43°C. Heavy jobs (llama-server) stopped.<br><br>✅ Phone cooled down (37°C). Jobs running again.</div>
+   <div class="cfg"><small>Setting in config.json</small><pre>"heat": { "on": true, "every_min": 5,
+  "warn": 40, "pause": 43, "stop": 45,
+  "heavy": ["llama-server"] }</pre></div>
+  </div></div>
+ </article>
+
+ <article class="job" id="j-movies">
+  <div class="jt"><b class="k">movies</b><h3>Movies and songs on the TV <span class="tested">tested</span></h3><span class="on">On by default</span></div>
+  <div class="jb"><div>
+   <p><b>What it does:</b> the phone shows a simple page listing every video and song in its <code>media</code> folder. Open it on the smart TV, a laptop or any phone at home, tap a title, and it plays. You can skip forward and back.</p>
+   <p><b>How to use it:</b></p>
+   <ol class="mini"><li>Copy videos into the phone's <code>media</code> folder (in Termux: <code>termux-setup-storage</code> once, then e.g. <code>cp ~/storage/downloads/*.mp4 ~/media/</code>). Sub-folders are fine.</li><li>Run <code>asn ip</code> to get the phone's address, e.g. <code>192.168.1.50</code>.</li><li>On the TV, open the browser (or VLC → Open network stream) and type <code>http://192.168.1.50:8090</code>. Bookmark it.</li></ol>
+   <p><b>Works with:</b> mp4, m4v, webm, mkv, mp3, m4a, wav, ogg.</p>
+   <div class="catch"><b>Limits:</b> the TV doesn't find the phone by itself in its "media server / DLNA" list (Android doesn't allow that without root), so you open the address in the TV's browser or VLC. Whether a file plays depends on the TV (mp4 is safest). Old phones have small storage, so keep a few movies, not a library. Only for your own videos. Anyone on your Wi-Fi can open this page.</div>
+  </div><div>
+   <div class="msg tv"><small>On the TV browser</small>🎬 ASN Server<br><br>▶ Movies/Family trip 2026.mp4<br>▶ Movies/Wedding video.mp4<br>▶ Songs/Old melodies.mp3</div>
+   <div class="cfg"><small>Commands</small><pre>asn ip        # phone's address
+ls ~/media      # what's on the page</pre></div>
+  </div></div>
+ </article>
+</div></section>
+
+<section class="band" id="dev"><div class="in">
+ <h2>For developers</h2>
+ <div class="grid">
+  <div class="cell"><h3>Send a page, get a link</h3>Run <code>pkg install cloudflared</code>, then switch Hosting on with <code>asn host on</code> or the bot's buttons. Send an .html file to your bot and it replies with a link. <code>/list</code> and <code>/delete &lt;id&gt;</code> manage pages; <code>asn host off</code> stops it.<div class="catch">Anyone who has the internet link can open the page, so don't send private files. The link changes when the tunnel restarts.</div></div>
+  <div class="cell"><h3>Host a site or bot <span class="tested">tested</span></h3>Run your Node/Python app in Termux. <code>pkg install cloudflared</code>, then <code>cloudflared tunnel --url http://localhost:8080</code> gives a free public https link (no router changes). For your own domain, use a named Cloudflare tunnel.<div class="catch">If the power or internet at home goes, the site is offline until it's back. Fine for portfolios and hobby bots, not for a shop.</div></div>
+  <div class="cell"><h3>Bots, cron jobs, scrapers <span class="tested">tested</span></h3>Telegram/Discord bots and scripts run 24/7 with <code>setsid nohup … &amp;</code> (or add them to the kit). <code>pkg install openssh</code> + <code>sshd</code> to log in from your laptop (port 8022).</div>
+  <div class="cell"><h3>n8n automations <span class="untested">not tried by us</span></h3><code>npm install -g n8n</code> then <code>n8n</code>; open its editor at <code>http://&lt;phone-ip&gt;:5678</code>. Needs a phone with more RAM (6 GB+); we didn't try it on our small test phone.</div>
+  <div class="cell"><h3>Reach home from anywhere <span class="untested">not tried by us</span></h3>Install the Tailscale app on the old phone and your own phone (free for personal use): your asn server's pages and SSH work from outside, without opening ports.</div>
+  <div class="cell"><h3>Small offline AI <span class="tested">tested</span></h3><code>pkg install llama-cpp</code>, download a small model (.gguf) and run <code>llama-server -m model.gguf --host 0.0.0.0 --port 8081</code>: a chat page any phone at home can open, no internet.<div class="catch">Our test phone ran a tiny 0.5B model: fast enough but it makes mistakes (it said Kerala's capital is Thrissur!) and can't do Malayalam. On a 6–8 GB phone try a ~4B model (e.g. Gemma 3 4B, ~2.5 GB). Never as smart as ChatGPT.</div></div>
+  <div class="cell"><h3>Use big AI from the phone</h3>Your bot on the phone can call Claude, DeepSeek or other AI APIs over the internet for full-power answers. You pay the AI company per use; keep the API key only on the phone, never in a public repo.</div>
+ </div>
+</div></section>
+
+<section class="band pale" id="safe"><div class="in">
+ <h2>Keep it safe</h2>
+ <ul class="notes">
+  <li><b>Battery:</b> keep it airy, case off, out of the sun. Use the phone's charge-limit option (e.g. 80%) if it has one. If the battery swells or the phone gets very hot, unplug it and stop using it.</li>
+  <li><b>Your tokens:</b> the Telegram token and any API keys stay in <code>~/asn/config.json</code> on the phone. Don't share screenshots of it.</li>
+  <li><b>Home Wi-Fi only:</b> the movies page and status pages are open to anyone on your Wi-Fi. Use a Wi-Fi password, and don't put private files in the media folder.</li>
+  <li><b>Remove it any time:</b> <code>asn stop</code>, then uninstall Termux. Nothing else on the phone was changed.</li>
+ </ul>
+ <p class="small" style="margin-top:14px;color:var(--mut)">Commands: <code>asn start · stop · restart · status · logs · test &lt;job&gt; · send "text" · edit · ip</code></p>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p>Made by <a href="../">asnzodiac</a> · Free, no sign-up · The kit is plain open code in <a href="https://github.com/asnzodiac/asnzodiac/tree/main/server/kit">our GitHub</a>. Not affiliated with Kerala PSC, Telegram, Termux, Cloudflare or any shop; their pages and rules can change.</p>
+</div></footer>
+
+<script>
+{
+ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
+  const t = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Select & copy'; }
+  setTimeout(() => (b.textContent = 'Copy'), 2000);
+ });
+}
+</script>
+</body></html>
